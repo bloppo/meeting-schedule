@@ -1,0 +1,102 @@
+@import '@fontsource/roboto/300.css';
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/500.css';
+@import '@fontsource/roboto/700.css';
+
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #f0f0f0;
+    --text-color: #ff0000;
+    --border-color: #ccc;
+    --panel-color: #c88814;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+html, body {
+
+    font-family: system-ui, Roboto, Avenir, Helvetica, Arial, sans-serif;
+
+    margin: 0;
+    padding: 0;
+
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-color);
+
+}
+
+a {
+    color: blue;
+}
+
+a.active {
+    font-weight: bold;
+    color: black;
+}
+
+/* Layout Styles */
+.layout-container {
+    display: flex;
+    flex-direction: column;
+    gap:2px;
+    min-height: 100vh;
+    background: #fff;
+    border: 2px solid black;
+    margin:2px;
+}
+
+.layout-header {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 1rem;
+    font-size: 1.5rem;
+    box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.layout-body {
+    display: flex;
+    flex: 1;
+    background: var(--secondary-color);
+}
+
+.layout-sidebar {
+    background: var(--panel-color);
+    color: #fff;
+    width: 220px;
+    min-width: 160px;
+    padding: 1rem;
+    box-shadow: 2px 0 4px var(--shadow-color);
+}
+
+.layout-main {
+    flex: 1;
+    align-items: center;
+    padding: 1.5rem;
+    background: #fff;
+}
+
+.layout-footer {
+    background: var(--primary-color);
+    color: #fff;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 -2px 4px var(--shadow-color);
+}
+
+/* Responsive Styles */
+@media (max-width: 800px) {
+    .layout-body {
+        flex-direction: column;
+    }
+
+    .layout-main {
+        align-items: flex-start;
+    }
+
+    .layout-sidebar {
+        width: 100%;
+        min-width: unset;
+        box-shadow: none;
+        margin-bottom: 1rem;
+    }
+}
